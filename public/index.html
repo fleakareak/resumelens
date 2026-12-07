@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResumeLens — Turn any resume into a shareable candidate brief</title>
+  <meta name="description" content="Upload a resume or CV and get a clear, structured candidate brief with key skills, experience, achievements and job fit — ready to share with employers.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body class="landing">
+  <a class="skip-link" href="#analyzer">Skip to the analyzer</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="ResumeLens home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="14" cy="14" r="8.2" stroke="currentColor" stroke-width="2.3"/>
+            <path d="m20.4 20.4 6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M10.5 12.5h7M10.5 16h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-word">Resume<span>Lens</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="is-active" href="#analyzer">Analyzer</a>
+        <a href="/reports">Saved briefs</a>
+        <a href="#how">How it works</a>
+      </nav>
+
+      <a class="button button-small button-outline header-cta" href="#analyzer">Analyze a resume</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Resume intelligence, without the guesswork</p>
+          <h1>Know what a resume is <em>really</em> saying.</h1>
+          <p class="hero-lede">Upload a CV and get a structured, shareable candidate brief: the relevant skills, the career timeline, and the results that matter — all in one read.</p>
+
+          <ul class="hero-points">
+            <li>
+              <span class="point-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span><strong>Pinpoints the signal</strong> in a long, dense resume</span>
+            </li>
+            <li>
+              <span class="point-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span><strong>Summarizes in seconds</strong> with evidence, not adjectives</span>
+            </li>
+            <li>
+              <span class="point-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span><strong>Shares a private link</strong> employers and testers can review</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-orbit visual-orbit-one"></div>
+          <div class="visual-orbit visual-orbit-two"></div>
+          <div class="brief-preview">
+            <div class="preview-top">
+              <span class="preview-eyebrow">Candidate brief</span>
+              <span class="preview-match"><span class="pulse-dot"></span> 94% match</span>
+            </div>
+            <h2 class="preview-name">Jordan Ellis</h2>
+            <p class="preview-role">Senior Product Designer <span>·</span> Austin, TX</p>
+            <p class="preview-summary">Leads complex healthcare products from research to launch. Strong in <mark>Figma</mark>, <mark>design systems</mark>, and <mark>user research</mark>.</p>
+            <div class="preview-stats">
+              <div><strong>10.4</strong><span>years experience</span></div>
+              <div><strong>25</strong><span>skills found</span></div>
+              <div><strong>6</strong><span>quantified wins</span></div>
+            </div>
+            <div class="preview-tags">
+              <span>Figma</span><span>UX Research</span><span>Design Systems</span><span>+5</span>
+            </div>
+            <div class="preview-foot">
+              <span>See the employer brief</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </div>
+          </div>
+          <div class="floating-note">
+            <span class="floating-note-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span><strong>5 key signals</strong><small>surfaced automatically</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="analyzer-section" id="analyzer">
+      <div class="shell">
+        <div class="analyzer-card">
+          <div class="analyzer-head">
+            <div>
+              <p class="eyebrow small">New analysis</p>
+              <h2>Build a candidate brief</h2>
+            </div>
+            <span class="private-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              Private by design
+            </span>
+          </div>
+
+          <form id="analyzeForm" novalidate>
+            <div class="analyzer-grid">
+              <div class="source-panel">
+                <div class="tabs" role="tablist" aria-label="Resume source">
+                  <button class="tab is-active" id="tab-upload" type="button" role="tab" aria-selected="true" aria-controls="panel-upload" data-tab="upload">Upload file</button>
+                  <button class="tab" id="tab-paste" type="button" role="tab" aria-selected="false" aria-controls="panel-paste" data-tab="paste">Paste text</button>
+                  <span class="tab-note">PDF, DOCX, TXT · 10 MB max</span>
+                </div>
+
+                <div class="tab-panel" id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
+                  <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose a resume file or drag and drop it here">
+                    <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md" hidden>
+                    <div class="dropzone-empty" id="dropzoneEmpty">
+                      <span class="drop-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 15v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"/></svg>
+                      </span>
+                      <p class="drop-title">Drop your resume here</p>
+                      <p class="drop-sub">or <span class="drop-browse">browse files</span> from your computer</p>
+                      <p class="drop-hint">PDF, DOCX, TXT or MD — text-based files work best</p>
+                    </div>
+                    <div class="file-selected" id="fileSelected" hidden>
+                      <span class="file-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                      </span>
+                      <span class="file-meta">
+                        <strong id="fileName">resume.pdf</strong>
+                        <small id="fileSize">245 KB</small>
+                      </span>
+                      <button class="icon-button file-remove" id="fileRemove" type="button" aria-label="Remove selected file">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-panel" id="panel-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
+                  <textarea id="resumeText" class="resume-textarea" rows="9" placeholder="Paste the full resume text here…" spellcheck="false"></textarea>
+                  <p class="field-hint">Keep section headings such as Experience, Skills, and Education for the best extraction.</p>
+                </div>
+              </div>
+
+              <div class="jd-panel">
+                <div class="label-row">
+                  <label for="jobDescription">Match against a job <span class="optional-tag">Optional</span></label>
+                  <span class="field-note">Adds a fit score &amp; gaps</span>
+                </div>
+                <textarea id="jobDescription" class="jd-textarea" rows="9" placeholder="Paste the job description or key requirements here to see how well the candidate aligns…"></textarea>
+                <p class="field-hint">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  We compare skills and key terms only — no hiring decision is made for you.
+                </p>
+              </div>
+            </div>
+
+            <div class="analyzer-footer">
+              <button class="text-button" id="sampleButton" type="button">
+                <span class="text-button-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
+                </span>
+                Try a sample resume
+              </button>
+              <button class="button button-primary analyze-button" id="analyzeButton" type="submit">
+                <span class="button-label">Build candidate brief</span>
+                <span class="button-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="form-status" id="formStatus" role="alert" hidden></div>
+          </form>
+        </div>
+
+        <div class="under-card-notes">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            Files are parsed in memory, never stored. Only the finished brief is saved.
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Most resumes are analyzed in under 5 seconds.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow small">From dense to clear</p>
+          <h2>Three steps to a brief that reads itself.</h2>
+          <p>ResumeLens strips away the formatting noise and turns a resume into a consistent, evidence-led snapshot.</p>
+        </div>
+
+        <div class="how-grid">
+          <article class="how-card">
+            <span class="step-number">01</span>
+            <span class="how-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 15v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"/></svg>
+            </span>
+            <h3>Upload or paste</h3>
+            <p>Bring a PDF, DOCX, TXT, or paste the text directly. Scanned image-only PDFs aren’t supported.</p>
+          </article>
+          <article class="how-card">
+            <span class="step-number">02</span>
+            <span class="how-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 12h3M18 12h3M12 3v3M12 18v3"/><path d="m5.6 5.6 2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+            </span>
+            <h3>Surface the signal</h3>
+            <p>We pinpoint contact details, skills, roles, education, certifications, and quantified results. Add a job description for fit and gaps.</p>
+          </article>
+          <article class="how-card">
+            <span class="step-number">03</span>
+            <span class="how-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            </span>
+            <h3>Share the brief</h3>
+            <p>Every analysis gets a private link. Employers and testers can review it, print it to PDF, and mark a shortlist decision.</p>
+          </article>
+        </div>
+
+        <div class="signal-strip">
+          <span class="signal-strip-label">What gets surfaced</span>
+          <ul>
+            <li>Contact &amp; links</li>
+            <li>Role timeline</li>
+            <li>Skills map</li>
+            <li>Quantified wins</li>
+            <li>Education</li>
+            <li>Certifications</li>
+            <li>Job alignment</li>
+            <li>Interview probes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="recent-section" id="recentSection" hidden>
+      <div class="shell">
+        <div class="recent-head">
+          <div>
+            <p class="eyebrow small">On this device</p>
+            <h2>Recent briefs</h2>
+          </div>
+          <a class="text-link" href="/reports">View all saved briefs <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="recent-grid" id="recentList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="ResumeLens home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="14" cy="14" r="8.2" stroke="currentColor" stroke-width="2.3"/>
+              <path d="m20.4 20.4 6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M10.5 12.5h7M10.5 16h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-word">Resume<span>Lens</span></span>
+        </a>
+        <p>A clearer first read for hiring teams.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#analyzer">Analyze a resume</a>
+        <a href="/reports">Saved briefs</a>
+        <a href="#how">How it works</a>
+      </div>
+      <p class="footer-note">Analysis is rule-based and intended to support, not replace, human review.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">ResumeLens needs JavaScript enabled to analyze resumes.</div>
+  </noscript>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — ResumeLens</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <style>
+    .notfound-shell { display: grid; place-items: center; min-height: calc(100vh - 220px); padding: 60px 0; }
+    .notfound-card { max-width: 520px; padding: 48px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-md); text-align: center; }
+    .notfound-mark { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); }
+    .notfound-mark svg { width: 26px; height: 26px; }
+    .notfound-card h1 { font-family: var(--font-display); font-size: 38px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; }
+    .notfound-card p { margin-top: 12px; color: var(--muted); font-size: 14px; }
+    .notfound-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    @media (max-width: 560px) { .notfound-card { padding: 32px 22px; } .notfound-card h1 { font-size: 30px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="ResumeLens home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="14" cy="14" r="8.2" stroke="currentColor" stroke-width="2.3"/>
+            <path d="m20.4 20.4 6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M10.5 12.5h7M10.5 16h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-word">Resume<span>Lens</span></span>
+      </a>
+      <a class="button button-small button-outline header-cta" href="/">Back to analyzer</a>
+    </div>
+  </header>
+
+  <main class="shell notfound-shell">
+    <div class="notfound-card">
+      <span class="notfound-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h.01M15 9h.01M8.5 15a5 5 0 0 1 7 0"/></svg>
+      </span>
+      <p class="eyebrow small">404 — Not found</p>
+      <h1>This page isn’t in the file.</h1>
+      <p>The link may be incomplete, or the page may have moved. Your saved briefs are still available.</p>
+      <div class="notfound-actions">
+        <a class="button button-primary" href="/">Analyze a resume</a>
+        <a class="button button-outline" href="/reports">Saved briefs</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="ResumeLens home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="14" cy="14" r="8.2" stroke="currentColor" stroke-width="2.3"/>
+              <path d="m20.4 20.4 6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M10.5 12.5h7M10.5 16h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-word">Resume<span>Lens</span></span>
+        </a>
+        <p>A clearer first read for hiring teams.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Analyze a resume</a>
+        <a href="/reports">Saved briefs</a>
+      </div>
+      <p class="footer-note">Analysis is rule-based and intended to support, not replace, human review.</p>
+    </div>
+  </footer>
+</body>
+</html>

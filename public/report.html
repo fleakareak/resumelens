@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candidate brief — ResumeLens</title>
+  <meta name="description" content="A structured, shareable candidate brief generated from a resume.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/report.css">
+</head>
+<body class="report-page">
+  <a class="skip-link" href="#reportContent">Skip to the brief</a>
+
+  <header class="report-header">
+    <div class="shell report-header-inner">
+      <a class="brand" href="/" aria-label="ResumeLens home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="14" cy="14" r="8.2" stroke="currentColor" stroke-width="2.3"/>
+            <path d="m20.4 20.4 6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M10.5 12.5h7M10.5 16h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-word">Resume<span>Lens</span></span>
+      </a>
+
+      <div class="report-header-context">
+        <span class="header-divider" aria-hidden="true"></span>
+        <span>Candidate brief</span>
+      </div>
+
+      <div class="report-actions">
+        <span class="status-pill status-pending" id="headerStatus" hidden></span>
+        <button class="button button-small button-outline" id="copyLinkBtn" type="button" aria-label="Copy share link">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </span>
+          <span>Copy link</span>
+        </button>
+        <button class="button button-small button-primary" id="printBtn" type="button" aria-label="Print or save as PDF">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </span>
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell report-shell">
+    <div class="report-loading" id="loadingState">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <p>Preparing the candidate brief…</p>
+    </div>
+
+    <section class="report-error" id="errorState" hidden>
+      <span class="error-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+      </span>
+      <p class="eyebrow small">Brief unavailable</p>
+      <h1>We couldn’t find that candidate brief.</h1>
+      <p id="errorMessage">The link may be incomplete, or the brief may have been deleted.</p>
+      <div class="error-actions">
+        <a class="button button-primary" href="/">Analyze a resume</a>
+        <a class="button button-outline" href="/reports">View saved briefs</a>
+      </div>
+    </section>
+
+    <article id="reportContent" hidden>
+      <section class="report-cover">
+        <div class="cover-main">
+          <div class="cover-eyebrow">
+            <span class="cover-badge">Candidate brief</span>
+            <span class="cover-eyebrow-date" id="coverDate"></span>
+          </div>
+
+          <div class="cover-identity">
+            <span class="avatar avatar-xl cover-avatar" id="coverAvatar" aria-hidden="true"></span>
+            <div class="cover-identity-text">
+              <h1 id="candidateName">Candidate</h1>
+              <p class="cover-headline" id="candidateHeadline"></p>
+              <p class="cover-location" id="candidateLocation"></p>
+            </div>
+          </div>
+
+          <div class="cover-summary-block">
+            <span class="cover-label">Summary</span>
+            <p class="cover-summary" id="summaryText"></p>
+          </div>
+
+          <div class="cover-contact" id="coverContact"></div>
+
+          <p class="cover-filemeta" id="coverMeta"></p>
+        </div>
+
+        <aside class="cover-side" aria-label="Review tools">
+          <div class="score-panel" id="scorePanel" hidden>
+            <div class="score-panel-top">
+              <div class="score-ring" id="scoreRing" aria-hidden="true"></div>
+              <div class="score-copy">
+                <span class="panel-kicker">Job alignment</span>
+                <strong class="score-verdict" id="scoreVerdict"></strong>
+                <p class="panel-note" id="scoreNote"></p>
+              </div>
+            </div>
+            <div class="score-bars">
+              <div class="score-bar-row">
+                <span>Skills coverage</span><strong id="skillsCoverage">—</strong>
+                <span class="score-bar"><i id="skillsBar"></i></span>
+              </div>
+              <div class="score-bar-row">
+                <span>Keyword coverage</span><strong id="keywordCoverage">—</strong>
+                <span class="score-bar"><i id="keywordBar"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-panel" id="profilePanel" hidden>
+            <span class="panel-kicker">Profile at a glance</span>
+            <div class="profile-big">
+              <strong id="profileYears">—</strong>
+              <span>years of experience detected</span>
+            </div>
+            <p class="panel-note" id="profileNote"></p>
+          </div>
+
+          <div class="review-panel">
+            <div class="review-panel-head">
+              <span class="panel-kicker">Reviewer decision</span>
+              <span class="status-pill status-pending" id="reviewStatusPill">Awaiting review</span>
+            </div>
+            <div class="review-controls" id="reviewControls" role="group" aria-label="Reviewer decision">
+              <button type="button" data-review="shortlisted">
+                <span class="review-control-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                Shortlist
+              </button>
+              <button type="button" data-review="reviewed">
+                <span class="review-control-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                Reviewed
+              </button>
+              <button type="button" data-review="rejected">
+                <span class="review-control-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </span>
+                Pass
+              </button>
+            </div>
+            <p class="review-caption" id="reviewCaption">Mark this brief to help your team track decisions.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="stats-band" aria-label="Key statistics">
+        <div class="stat">
+          <span class="stat-value" id="statExperience">—</span>
+          <span class="stat-label">Experience</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statRoles">—</span>
+          <span class="stat-label">Roles detected</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statSkills">—</span>
+          <span class="stat-label">Skills identified</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statAchievements">—</span>
+          <span class="stat-label">Quantified results</span>
+        </div>
+        <div class="stat stat-match" id="statMatchWrap">
+          <span class="stat-value" id="statMatch">—</span>
+          <span class="stat-label">Job match</span>
+        </div>
+      </section>
+
+      <div class="report-grid">
+        <div class="report-main">
+          <section class="paper-card experience-card">
+            <header class="card-header">
+              <div>
+                <span class="card-kicker">Career</span>
+                <h2>Experience</h2>
+              </div>
+              <span class="card-count" id="roleCount"></span>
+            </header>
+            <div class="timeline" id="experienceList"></div>
+          </section>
+
+          <section class="paper-card achievements-card">
+            <header class="card-header">
+              <div>
+                <span class="card-kicker">Evidence</span>
+                <h2>Selected achievements</h2>
+              </div>
+              <span class="card-count" id="achievementCount"></span>
+            </header>
+            <div class="achievement-list" id="achievementsList"></div>
+            <p class="empty-note" id="achievementsEmpty" hidden>No quantified achievements were detected. Review the source resume for impact statements.</p>
+          </section>
+
+          <section class="paper-card probes-card">
+            <header class="card-header">
+              <div>
+                <span class="card-kicker">For the interview</span>
+                <h2>Suggested probes</h2>
+              </div>
+              <span class="probes-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+              </span>
+            </header>
+            <ol class="probes-list" id="probesList"></ol>
+          </section>
+
+          <details class="paper-card source-details" id="sourceDetails">
+            <summary>
+              <div>
+                <span class="card-kicker">Source</span>
+                <span class="source-title">Resume text</span>
+              </div>
+              <div class="source-summary-meta">
+                <span>Detected skills highlighted</span>
+                <span class="source-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </div>
+            </summary>
+            <div class="source-text" id="sourceText"></div>
+          </details>
+        </div>
+
+        <aside class="report-aside">
+          <section class="paper-card snapshot-card">
+            <header class="card-header compact">
+              <div>
+                <span class="card-kicker">At a glance</span>
+                <h2>Employer snapshot</h2>
+              </div>
+            </header>
+            <dl class="snapshot-list" id="snapshotList"></dl>
+          </section>
+
+          <section class="paper-card job-card" id="jobCard" hidden>
+            <header class="card-header compact">
+              <div>
+                <span class="card-kicker">Fit assessment</span>
+                <h2>Job alignment</h2>
+              </div>
+              <span class="card-count" id="jobScorePill"></span>
+            </header>
+            <p class="job-summary" id="jobSummary"></p>
+            <div class="chip-group" id="jobMatched"></div>
+            <div class="gap-block" id="jobMissingWrap" hidden>
+              <span class="mini-label">Possible gaps</span>
+              <div class="chip-group chips-gap" id="jobMissing"></div>
+            </div>
+            <p class="job-years" id="jobYears" hidden></p>
+          </section>
+
+          <section class="paper-card skills-card">
+            <header class="card-header compact">
+              <div>
+                <span class="card-kicker">Toolkit</span>
+                <h2>Skills</h2>
+              </div>
+              <span class="card-count" id="skillsCount"></span>
+            </header>
+            <div class="skill-categories" id="skillCategories"></div>
+            <p class="empty-note" id="skillsEmpty" hidden>No known skills were detected.</p>
+          </section>
+
+          <section class="paper-card education-card">
+            <header class="card-header compact">
+              <div>
+                <span class="card-kicker">Background</span>
+                <h2>Education &amp; certifications</h2>
+              </div>
+            </header>
+            <div id="educationList"></div>
+            <div class="cert-block" id="certWrap" hidden>
+              <span class="mini-label">Certifications</span>
+              <ul class="cert-list" id="certList"></ul>
+            </div>
+            <div class="language-block" id="languageWrap" hidden>
+              <span class="mini-label">Languages</span>
+              <ul class="language-list" id="languageList"></ul>
+            </div>
+            <p class="empty-note" id="educationEmpty" hidden>No education details were detected.</p>
+          </section>
+
+          <section class="paper-card contact-card">
+            <header class="card-header compact">
+              <div>
+                <span class="card-kicker">Reach out</span>
+                <h2>Contact</h2>
+              </div>
+            </header>
+            <div class="contact-list" id="contactList"></div>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="report-footnote">
+        <p>
+          Generated by ResumeLens from <span id="footFile">the uploaded resume</span>. This brief is a rule-based reading aid —
+          verify important claims against the source resume before making a decision.
+        </p>
+        <a class="text-link" href="/">Analyze another resume <span aria-hidden="true">→</span></a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer report-site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="ResumeLens home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="14" cy="14" r="8.2" stroke="currentColor" stroke-width="2.3"/>
+              <path d="m20.4 20.4 6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M10.5 12.5h7M10.5 16h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-word">Resume<span>Lens</span></span>
+        </a>
+        <p>A clearer first read for hiring teams.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Analyze a resume</a>
+        <a href="/reports">Saved briefs</a>
+      </div>
+      <p class="footer-note">Private link. Please handle candidate information responsibly.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">ResumeLens needs JavaScript enabled to display this brief.</div>
+  </noscript>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/report.js"></script>
+</body>
+</html>

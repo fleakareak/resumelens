@@ -1,0 +1,35 @@
+{
+  "name": "resumelens",
+  "version": "1.0.0",
+  "description": "Turn a resume or CV into a structured, shareable candidate brief for employers and reviewers.",
+  "main": "server.js",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "fixtures": "node test/make-fixtures.js",
+    "smoke": "node test/ui-smoke.js",
+    "check": "node --check server.js && node --check lib/parseFile.js && node --check lib/store.js && node --check lib/analyze/index.js && node --check public/js/common.js && node --check public/js/app.js && node --check public/js/report.js && node --check public/js/reports.js"
+  },
+  "keywords": [
+    "resume",
+    "cv",
+    "candidate-brief",
+    "hiring"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mammoth": "^1.13.1",
+    "multer": "^2.5.0",
+    "pdf-parse": "^1.1.1"
+  }
+}

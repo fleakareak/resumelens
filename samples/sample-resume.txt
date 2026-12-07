@@ -1,0 +1,47 @@
+JORDAN ELLIS
+Senior Product Designer
+Austin, TX | jordan.ellis@example.com | (512) 555-0148 | linkedin.com/in/jordanellis | github.com/jordanellis
+
+PROFESSIONAL SUMMARY
+Senior product designer with 7+ years of experience turning complex healthcare workflows into clear, accessible digital products. Comfortable leading research, design systems, and cross-functional delivery from discovery through launch.
+
+CORE SKILLS
+Design: Figma, Sketch, Prototyping, Design Systems, Wireframing, Usability Testing, UI Design, UX Design
+Research & Data: User Research, A/B Testing, Data Analysis, Google Analytics
+Collaboration: Jira, Notion, Confluence, Agile, Scrum, Stakeholder Management
+Technical: HTML, CSS, JavaScript, Framer
+
+PROFESSIONAL EXPERIENCE
+Senior Product Designer | Acme Health | Jan 2021 – Present
+• Led a patient onboarding redesign that increased completion by 32% and reduced support tickets by 18%.
+• Built and maintained a shared design system adopted by 4 product teams, cutting design handoff time by 25%.
+• Partnered with 3 product managers and 6 engineers to launch 2 mobile apps used by 140,000 patients.
+• Ran 40+ usability sessions and translated findings into a prioritized roadmap for the design team.
+• Mentored 2 junior designers and formalized the team's accessibility review process.
+
+Product Designer | Brightline Studio | Jun 2018 – Dec 2020
+• Redesigned the client reporting dashboard, reducing time-to-insight by 40% for 1,200 customers.
+• Introduced A/B testing to the design process, improving trial conversion by 12% across 3 releases.
+• Created interactive prototypes in Figma and shipped 8 client projects on schedule.
+• Collaborated with marketing to redesign the website, lifting qualified leads by 27%.
+
+UX Designer | Northstar Labs | Aug 2016 – May 2018
+• Designed onboarding flows for a B2B SaaS platform that served 25,000 monthly users.
+• Conducted 30 user interviews that shaped the product's navigation and information architecture.
+• Worked with engineers to implement responsive interfaces using HTML and CSS.
+
+EDUCATION
+Bachelor of Fine Arts in Graphic Design | Rhode Island School of Design | 2016
+GPA: 3.8/4.0
+
+CERTIFICATIONS
+• Google UX Design Professional Certificate (2022)
+• Certified Scrum Product Owner (CSPO), Scrum Alliance (2019)
+• Section 508 Trusted Tester (2021)
+
+AWARDS
+• Acme Health Impact Award, 2023
+• Brightline Design Excellence Award, 2020
+
+LANGUAGES
+English (Native), Spanish (Professional working proficiency)

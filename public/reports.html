@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved briefs — ResumeLens</title>
+  <meta name="description" content="Review, revisit, and manage the candidate briefs saved on this device.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#reportsList">Skip to saved briefs</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="ResumeLens home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="14" cy="14" r="8.2" stroke="currentColor" stroke-width="2.3"/>
+            <path d="m20.4 20.4 6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M10.5 12.5h7M10.5 16h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-word">Resume<span>Lens</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/">Analyzer</a>
+        <a class="is-active" href="/reports">Saved briefs</a>
+        <a href="/#how">How it works</a>
+      </nav>
+
+      <a class="button button-small button-primary header-cta" href="/#analyzer">New analysis</a>
+    </div>
+  </header>
+
+  <main class="shell dashboard-shell">
+    <section class="dashboard-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Your workspace</p>
+        <h1>Saved candidate briefs.</h1>
+        <p class="dashboard-lede">Every resume you analyze is saved here with a private, shareable link — including reviewer decisions.</p>
+      </div>
+      <a class="button button-primary dashboard-cta" href="/#analyzer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        Analyze a resume
+      </a>
+    </section>
+
+    <section class="dashboard-summary" aria-label="Brief statistics">
+      <div class="summary-stat">
+        <span class="summary-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        </span>
+        <div><strong id="summaryTotal">0</strong><span>briefs saved</span></div>
+      </div>
+      <div class="summary-stat">
+        <span class="summary-icon summary-icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <div><strong id="summaryShortlisted">0</strong><span>shortlisted</span></div>
+      </div>
+      <div class="summary-stat">
+        <span class="summary-icon summary-icon-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3-2"/><path d="M12 7v5"/></svg>
+        </span>
+        <div><strong id="summaryAvg">—</strong><span>average job match</span></div>
+      </div>
+      <p class="summary-note">Stored locally on this server. Share a link only with people you trust.</p>
+    </section>
+
+    <section class="dashboard-toolbar" aria-label="Filter briefs">
+      <label class="search-box" for="searchInput">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input id="searchInput" type="search" placeholder="Search name, role, or skill…" autocomplete="off">
+      </label>
+
+      <div class="filter-chips" id="filterChips" role="group" aria-label="Filter by review status">
+        <button class="filter-chip is-active" type="button" data-status="all" aria-pressed="true">All</button>
+        <button class="filter-chip" type="button" data-status="pending" aria-pressed="false">Awaiting review</button>
+        <button class="filter-chip" type="button" data-status="shortlisted" aria-pressed="false">Shortlisted</button>
+        <button class="filter-chip" type="button" data-status="reviewed" aria-pressed="false">Reviewed</button>
+        <button class="filter-chip" type="button" data-status="rejected" aria-pressed="false">Passed</button>
+      </div>
+
+      <span class="result-count" id="resultCount" aria-live="polite"></span>
+    </section>
+
+    <div class="reports-loading" id="reportsLoading">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span>Loading saved briefs…</span>
+    </div>
+
+    <section class="reports-error" id="reportsError" hidden>
+      <p>We couldn’t load your saved briefs.</p>
+      <button class="button button-small button-outline" id="retryButton" type="button">Try again</button>
+    </section>
+
+    <section class="empty-state" id="emptyState" hidden>
+      <div class="empty-visual" aria-hidden="true">
+        <span class="empty-orbit"></span>
+        <span class="empty-file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        </span>
+        <span class="empty-spark empty-spark-one"></span>
+        <span class="empty-spark empty-spark-two"></span>
+      </div>
+      <h2 id="emptyTitle">No briefs saved yet.</h2>
+      <p id="emptyMessage">Upload a resume and build your first shareable candidate brief. It only takes a few seconds.</p>
+      <div class="empty-actions">
+        <a class="button button-primary" href="/#analyzer">Analyze a resume</a>
+        <button class="button button-outline" id="clearFiltersButton" type="button" hidden>Clear filters</button>
+      </div>
+    </section>
+
+    <section class="brief-list" id="reportsList" aria-label="Saved candidate briefs" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="ResumeLens home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="14" cy="14" r="8.2" stroke="currentColor" stroke-width="2.3"/>
+              <path d="m20.4 20.4 6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M10.5 12.5h7M10.5 16h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-word">Resume<span>Lens</span></span>
+        </a>
+        <p>A clearer first read for hiring teams.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/#analyzer">Analyze a resume</a>
+        <a href="/#how">How it works</a>
+      </div>
+      <p class="footer-note">Analysis is rule-based and intended to support, not replace, human review.</p>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>
