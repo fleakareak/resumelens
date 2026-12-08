@@ -22,7 +22,8 @@
     paste: document.getElementById('panel-paste'),
   };
 
-  let mode = 'upload';
+  const requestedTab = new URLSearchParams(window.location.search).get('tab');
+  let mode = requestedTab === 'paste' ? 'paste' : 'upload';
   let selectedFile = null;
   let busy = false;
 

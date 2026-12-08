@@ -129,6 +129,19 @@ async function main() {
   await send('Page.navigate', { url });
   await new Promise((resolve) => setTimeout(resolve, waitMs));
 
+  if (new URL(url).hash && mode !== 'print') {
+    await send('Runtime.evaluate', {
+      expression: `(() => {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) {
+          document.documentElement.style.scrollBehavior = 'auto';
+          target.scrollIntoView({ block: 'center' });
+        }
+      })()`,
+    });
+    await new Promise((resolve) => setTimeout(resolve, 300));
+  }
+
   if (mode === 'print') {
     await send('Emulation.setEmulatedMedia', { media: 'print' });
     await new Promise((resolve) => setTimeout(resolve, 400));
@@ -146,15 +159,14 @@ async function main() {
     });
     await new Promise((resolve) => setTimeout(resolve, 300));
     clip = { x: 0, y: 0, width, height: Math.ceil(size.height), scale: 1 };
-  } else {
-    clip = { x: 0, y: 0, width, height: 900, scale: 1 };
   }
 
-  const shot = await send('Page.captureScreenshot', {
-    format: 'png',
-    captureBeyondViewport: true,
-    clip,
-  });
+  const shotParams = { format: 'png' };
+  if (clip) {
+    shotParams.clip = clip;
+    shotParams.captureBeyondViewport = true;
+  }
+  const shot = await send('Page.captureScreenshot', shotParams);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, Buffer.from(shot.data, 'base64'));
   console.log(`Saved ${outFile} (${width}px, ${mode})`);

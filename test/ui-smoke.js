@@ -152,10 +152,18 @@ async function main() {
   await send('Page.navigate', { url: `${BASE}/` });
   check('loads', await waitFor(`document.readyState === 'complete' && !!document.getElementById('sampleButton')`));
 
-  const emptyRecentHidden = await evaluate(
-    `document.getElementById('recentSection').hidden`
+  const initialStore = await fetch(`${BASE}/api/reports`)
+    .then((response) => response.json())
+    .then((data) => data.reports || []);
+  check(
+    'recent briefs state matches store',
+    await waitFor(
+      initialStore.length === 0
+        ? `document.getElementById('recentSection').hidden`
+        : `!document.getElementById('recentSection').hidden && document.querySelectorAll('.recent-card').length > 0`
+    ),
+    `store=${initialStore.length}`
   );
-  check('recent briefs hidden when store is empty', emptyRecentHidden === true, String(emptyRecentHidden));
 
   await evaluate(`document.getElementById('sampleButton').click()`);
   check(
@@ -209,6 +217,15 @@ async function main() {
   check('source highlights rendered', reportState.highlighted >= 10, String(reportState.highlighted));
   check('initial review status is pending', /awaiting/i.test(reportState.status), reportState.status);
 
+  const nextScanState = await evaluate(`({
+    scan: document.querySelector('.next-scan a[href="/?tab=upload#analyzer"]')?.textContent.trim() || '',
+    paste: document.querySelector('.next-scan a[href="/?tab=paste#analyzer"]')?.textContent.trim() || '',
+    saved: document.querySelector('.next-scan a[href="/reports"]')?.textContent.trim() || ''
+  })`);
+  check('scan-another option shown after analysis', /scan another file/i.test(nextScanState.scan), nextScanState.scan);
+  check('analyze-pasted option shown after analysis', /analyze pasted text/i.test(nextScanState.paste), nextScanState.paste);
+  check('saved briefs link shown after analysis', /saved briefs/i.test(nextScanState.saved), nextScanState.saved);
+
   console.log('\nReviewer decision');
   await evaluate(`document.querySelector('[data-review="shortlisted"]').click()`);
   check(
@@ -245,9 +262,28 @@ async function main() {
     input.value = 'jordan';
     input.dispatchEvent(new Event('input', { bubbles: true }));
   })()`);
+  const storeBeforeSearch = await fetch(`${BASE}/api/reports`)
+    .then((response) => response.json())
+    .then((data) => data.reports || []);
+  const expectedMatches = storeBeforeSearch.filter((report) => [
+    report.candidate?.name,
+    report.candidate?.headline,
+    report.candidate?.location,
+    report.fileName,
+    ...(report.topSkills || []),
+    ...(report.skills || []),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+    .includes('jordan')).length;
   check(
-    'search filters to the candidate',
-    await waitFor(`document.querySelectorAll('.brief-row').length === 1`)
+    'search filters to matching candidates',
+    await waitFor(`(() => {
+      const rows = [...document.querySelectorAll('.brief-row')];
+      return rows.length === ${expectedMatches} && ${expectedMatches} >= 1;
+    })()`),
+    `expected ${expectedMatches}`
   );
 
   await evaluate(`(() => {
@@ -265,6 +301,17 @@ async function main() {
     'clear filters restores all rows',
     await waitFor(`document.querySelectorAll('.brief-row').length >= 1 && document.getElementById('searchInput').value === ''`)
   );
+
+  console.log('\nPost-analysis links');
+  await send('Page.navigate', { url: `${BASE}/?tab=paste#analyzer` });
+  check(
+    'paste link opens the paste tab',
+    await waitFor(
+      `document.readyState === 'complete' && document.getElementById('tab-paste')?.getAttribute('aria-selected') === 'true' && !document.getElementById('panel-paste').hidden`
+    )
+  );
+  const linkState = await evaluate(`({ hash: location.hash, path: location.pathname + location.search })`);
+  check('paste link targets the analyzer', linkState.hash === '#analyzer', linkState.hash);
 }
 
 main()

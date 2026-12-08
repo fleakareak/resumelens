@@ -237,6 +237,7 @@ async function main() {
       const data = await evaluate(auditExpression);
       const flags = [];
       if (data.overflow > 0) flags.push(`OVERFLOW ${data.overflow}px`);
+      if (data.offenders.length > 0) flags.push(`${data.offenders.length} offscreen`);
       if (data.tinyCount > 0) flags.push(`${data.tinyCount} tiny`);
       if (data.tapCount > 0) flags.push(`${data.tapCount} small targets`);
       console.log(
