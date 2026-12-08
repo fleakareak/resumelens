@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e7">
+  <meta name="color-scheme" content="light">
   <title>Page not found — ResumeLens</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/base.css">
@@ -11,10 +13,11 @@
     .notfound-card { max-width: 520px; padding: 48px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-md); text-align: center; }
     .notfound-mark { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); }
     .notfound-mark svg { width: 26px; height: 26px; }
-    .notfound-card h1 { font-family: var(--font-display); font-size: 38px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; }
-    .notfound-card p { margin-top: 12px; color: var(--muted); font-size: 14px; }
+    .notfound-card h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.375rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance; }
+    .notfound-card p { margin-top: 12px; color: var(--muted); font-size: 0.9375rem; line-height: 1.65; }
     .notfound-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-    @media (max-width: 560px) { .notfound-card { padding: 32px 22px; } .notfound-card h1 { font-size: 30px; } }
+    @media (max-width: 560px) { .notfound-shell { padding: 40px 0; } .notfound-card { padding: 32px 22px; } }
+    @media (max-width: 380px) { .site-header .header-cta { display: none; } }
   </style>
 </head>
 <body>

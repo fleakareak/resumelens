@@ -12,10 +12,8 @@
   position: sticky;
   top: 0;
   z-index: 60;
-  border-bottom: 1px solid rgba(201, 194, 178, 0.65);
-  background: rgba(245, 241, 231, 0.92);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .report-header-inner {
@@ -30,7 +28,7 @@
   align-items: center;
   gap: 18px;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 0.84375rem;
   font-weight: 500;
 }
 
@@ -62,7 +60,7 @@
   gap: 16px;
   min-height: 55vh;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 0.90625rem;
 }
 
 .loading-spinner {
@@ -112,7 +110,7 @@
 .report-error > p:not(.eyebrow) {
   margin-top: 12px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.9375rem;
 }
 
 .error-actions {
@@ -167,23 +165,23 @@
 .cover-badge {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  padding: 0 9px;
-  border: 1px solid rgba(244, 239, 227, 0.2);
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(244, 239, 227, 0.28);
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #bfe0d1;
-  font-size: 9.5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9e7da;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .cover-eyebrow-date {
-  color: rgba(248, 243, 230, 0.46);
-  font-size: 10.5px;
+  color: rgba(248, 243, 230, 0.74);
+  font-size: 0.78125rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
 
 .cover-identity {
@@ -219,8 +217,8 @@
 
 .cover-headline {
   margin-top: 7px;
-  color: #a8d7c3;
-  font-size: 15.5px;
+  color: #b4e0cd;
+  font-size: 1.0625rem;
   font-weight: 500;
 }
 
@@ -229,8 +227,8 @@
   align-items: center;
   gap: 6px;
   margin-top: 4px;
-  color: rgba(248, 243, 230, 0.52);
-  font-size: 11.5px;
+  color: rgba(248, 243, 230, 0.76);
+  font-size: 0.84375rem;
 }
 
 .cover-summary-block {
@@ -242,17 +240,17 @@
 .cover-label {
   display: block;
   margin-bottom: 7px;
-  color: rgba(168, 215, 195, 0.72);
-  font-size: 9px;
+  color: rgba(180, 224, 205, 0.88);
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .cover-summary {
   max-width: 680px;
-  color: rgba(250, 246, 236, 0.82);
-  font-size: 14.5px;
+  color: rgba(250, 246, 236, 0.92);
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -268,13 +266,13 @@
   align-items: center;
   gap: 6px;
   max-width: 100%;
-  min-height: 29px;
-  padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(250, 246, 236, 0.76);
-  font-size: 10.5px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(250, 246, 236, 0.9);
+  font-size: 0.8125rem;
   font-weight: 500;
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
 }
@@ -286,8 +284,8 @@ a.contact-chip:hover {
 }
 
 .contact-chip .icon {
-  color: #8fcbb4;
-  font-size: 13px;
+  color: #a8d7c3;
+  font-size: 15px;
 }
 
 .contact-value {
@@ -302,10 +300,10 @@ a.contact-chip:hover {
 
 .cover-filemeta {
   margin-top: 22px;
-  color: rgba(248, 243, 230, 0.34);
-  font-size: 9.5px;
+  color: rgba(248, 243, 230, 0.64);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -396,7 +394,7 @@ a.contact-chip:hover {
 .ring-center span {
   margin-left: 1px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -408,25 +406,25 @@ a.contact-chip:hover {
   display: block;
   margin-bottom: 5px;
   color: var(--muted);
-  font-size: 8.5px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .score-verdict {
   display: block;
-  font-size: 14.5px;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .panel-note {
   margin-top: 5px;
   color: var(--muted);
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 0.78125rem;
+  line-height: 1.55;
 }
 
 .score-bars {
@@ -446,12 +444,12 @@ a.contact-chip:hover {
 
 .score-bar-row > span:first-child {
   color: var(--muted);
-  font-size: 9.5px;
+  font-size: 0.75rem;
 }
 
 .score-bar-row strong {
   color: var(--ink-soft);
-  font-size: 9.5px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -494,10 +492,10 @@ a.contact-chip:hover {
 }
 
 .profile-big span {
-  max-width: 100px;
+  max-width: 120px;
   color: var(--muted);
-  font-size: 9.5px;
-  line-height: 1.35;
+  font-size: 0.78125rem;
+  line-height: 1.4;
 }
 
 .review-panel {
@@ -517,18 +515,18 @@ a.contact-chip:hover {
 
 .review-panel .panel-kicker {
   margin-bottom: 0;
-  color: rgba(248, 243, 230, 0.46);
+  color: rgba(248, 243, 230, 0.72);
 }
 
 .review-panel .status-pill {
-  min-height: 21px;
-  padding: 0 7px;
-  font-size: 9px;
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: 0.75rem;
 }
 
 .review-panel .status-pending {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(248, 243, 230, 0.58);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(248, 243, 230, 0.82);
 }
 
 .review-panel .status-shortlisted {
@@ -557,14 +555,14 @@ a.contact-chip:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 53px;
-  padding: 6px 4px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  gap: 6px;
+  min-height: 64px;
+  padding: 8px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.045);
-  color: rgba(248, 243, 230, 0.65);
-  font-size: 9.5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(248, 243, 230, 0.84);
+  font-size: 0.75rem;
   font-weight: 600;
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 }
@@ -591,15 +589,15 @@ a.contact-chip:hover {
 }
 
 .review-control-icon svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 
 .review-caption {
   margin-top: 9px;
-  color: rgba(248, 243, 230, 0.4);
-  font-size: 9px;
-  line-height: 1.45;
+  color: rgba(248, 243, 230, 0.7);
+  font-size: 0.75rem;
+  line-height: 1.55;
 }
 
 /* Stats band --------------------------------------------------------- */
@@ -618,7 +616,7 @@ a.contact-chip:hover {
 
 .stat {
   flex: 1;
-  min-width: 128px;
+  min-width: 140px;
   padding: 13px 22px;
   border-right: 1px solid var(--line);
 }
@@ -641,9 +639,9 @@ a.contact-chip:hover {
   display: block;
   margin-top: 4px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -692,9 +690,9 @@ a.contact-chip:hover {
   display: block;
   margin-bottom: 5px;
   color: var(--accent);
-  font-size: 8.5px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
@@ -709,13 +707,13 @@ a.contact-chip:hover {
 .card-count {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  padding: 0 8px;
+  min-height: 28px;
+  padding: 0 9px;
   border: 1px solid var(--line);
   border-radius: 99px;
   background: var(--surface-muted);
   color: var(--muted);
-  font-size: 9.5px;
+  font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -723,23 +721,23 @@ a.contact-chip:hover {
 .empty-note {
   margin-top: 16px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.875rem;
   font-style: italic;
 }
 
 .empty-inline {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.8125rem;
 }
 
 .mini-label {
   display: block;
   width: 100%;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
   color: var(--muted);
-  font-size: 8.5px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -796,16 +794,16 @@ a.contact-chip:hover {
 }
 
 .timeline-role h3 {
-  font-size: 17px;
+  font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .timeline-company {
-  margin-top: 2px;
+  margin-top: 3px;
   color: var(--accent-dark);
-  font-size: 12.5px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -817,7 +815,7 @@ a.contact-chip:hover {
 .timeline-dates > span {
   display: block;
   color: var(--ink-soft);
-  font-size: 10.5px;
+  font-size: 0.8125rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -825,8 +823,8 @@ a.contact-chip:hover {
 .timeline-dates small {
   display: block;
   margin-top: 2px;
-  color: var(--muted-light);
-  font-size: 9.5px;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .role-bullets {
@@ -837,10 +835,10 @@ a.contact-chip:hover {
 
 .role-bullets li {
   position: relative;
-  padding-left: 13px;
+  padding-left: 15px;
   color: var(--ink-soft);
-  font-size: 12.5px;
-  line-height: 1.6;
+  font-size: 0.9375rem;
+  line-height: 1.65;
 }
 
 .role-bullets li::before {
@@ -878,15 +876,15 @@ a.contact-chip:hover {
 .achievement-index {
   color: var(--gold);
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .achievement-text {
   color: var(--ink-soft);
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 0.90625rem;
+  line-height: 1.65;
 }
 
 .achievement-badge {
@@ -894,20 +892,20 @@ a.contact-chip:hover {
   align-items: center;
   gap: 4px;
   align-self: flex-start;
-  min-height: 20px;
+  min-height: 24px;
   margin-top: auto;
-  padding: 0 7px;
+  padding: 0 8px;
   border-radius: 99px;
   background: var(--accent-soft);
   color: var(--accent-dark);
-  font-size: 8.5px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .achievement-badge svg {
-  width: 11px;
-  height: 11px;
+  width: 13px;
+  height: 13px;
 }
 
 /* Probes ------------------------------------------------------------- */
@@ -967,15 +965,15 @@ a.contact-chip:hover {
   border-radius: 8px;
   background: var(--accent);
   color: #fffdf8;
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 .probe-item p {
   color: var(--ink-soft);
-  font-size: 12.5px;
-  line-height: 1.6;
+  font-size: 0.9375rem;
+  line-height: 1.65;
 }
 
 /* Source ------------------------------------------------------------- */
@@ -1016,7 +1014,7 @@ a.contact-chip:hover {
   align-items: center;
   gap: 10px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 0.78125rem;
 }
 
 .source-chevron {
@@ -1041,8 +1039,8 @@ a.contact-chip:hover {
   background: #fbf9f3;
   color: var(--ink-soft);
   font-family: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 11.5px;
-  line-height: 1.75;
+  font-size: 0.84375rem;
+  line-height: 1.8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -1080,18 +1078,18 @@ a.contact-chip:hover {
 
 .snapshot-item dt {
   color: var(--muted);
-  font-size: 8.5px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .snapshot-item dd {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 11.5px;
+  font-size: 0.875rem;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .chip-group {
@@ -1103,15 +1101,15 @@ a.contact-chip:hover {
 .chip {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  padding: 0 8px;
+  min-height: 28px;
+  padding: 0 9px;
   border: 1px solid #e6e0d3;
   border-radius: 6px;
   background: var(--surface-muted);
   color: var(--ink-soft);
-  font-size: 9.5px;
+  font-size: 0.78125rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.3;
 }
 
 .chip-match {
@@ -1129,8 +1127,8 @@ a.contact-chip:hover {
 .job-summary {
   margin-top: 12px;
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1.55;
+  font-size: 0.84375rem;
+  line-height: 1.6;
 }
 
 .job-card .chip-group {
@@ -1146,8 +1144,8 @@ a.contact-chip:hover {
   padding-top: 10px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 9.5px;
-  line-height: 1.5;
+  font-size: 0.78125rem;
+  line-height: 1.55;
 }
 
 .job-years.is-good {
@@ -1174,14 +1172,14 @@ a.contact-chip:hover {
   margin-bottom: 6px;
   color: var(--muted);
   font-family: var(--font-body);
-  font-size: 8.5px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
 .skills-card .chip {
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .education-item {
@@ -1208,22 +1206,23 @@ a.contact-chip:hover {
 
 .education-copy h3 {
   color: var(--ink);
-  font-size: 12px;
+  font-size: 0.90625rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .education-copy p {
   margin-top: 2px;
   color: var(--ink-soft);
-  font-size: 10.5px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .education-meta {
   display: block;
   margin-top: 2px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .cert-block,
@@ -1243,8 +1242,8 @@ a.contact-chip:hover {
   align-items: flex-start;
   gap: 6px;
   color: var(--ink-soft);
-  font-size: 10.5px;
-  line-height: 1.5;
+  font-size: 0.8125rem;
+  line-height: 1.55;
 }
 
 .cert-list .icon {
@@ -1260,11 +1259,11 @@ a.contact-chip:hover {
 }
 
 .language-list li {
-  padding: 3px 7px;
+  padding: 4px 8px;
   border-radius: 5px;
   background: var(--surface-muted);
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .contact-list {
@@ -1307,18 +1306,18 @@ a.contact-chip:hover {
 .contact-row small {
   display: block;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .contact-row strong {
   display: block;
   overflow: hidden;
-  max-width: 240px;
+  max-width: 250px;
   color: var(--ink-soft);
-  font-size: 10.5px;
+  font-size: 0.8125rem;
   font-weight: 500;
   text-overflow: ellipsis;
   transition: color 160ms ease;
@@ -1336,8 +1335,8 @@ a.contact-chip:hover {
   padding: 20px 4px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 10.5px;
-  line-height: 1.6;
+  font-size: 0.78125rem;
+  line-height: 1.65;
 }
 
 .report-footnote p {
@@ -1346,7 +1345,7 @@ a.contact-chip:hover {
 
 .report-footnote .text-link {
   flex: none;
-  font-size: 11px;
+  font-size: 0.8125rem;
 }
 
 .foot-warning {
@@ -1431,8 +1430,8 @@ a.contact-chip:hover {
   }
 
   .report-actions .button {
-    padding: 0 10px;
-    font-size: 12px;
+    padding: 0 12px;
+    font-size: 0.84375rem;
   }
 
   .report-actions .button .icon {
@@ -1460,7 +1459,7 @@ a.contact-chip:hover {
   }
 
   .cover-summary {
-    font-size: 13.5px;
+    font-size: 0.96875rem;
   }
 
   .cover-contact {
@@ -1511,7 +1510,7 @@ a.contact-chip:hover {
   }
 
   .timeline-dates > span {
-    font-size: 9.5px;
+    font-size: 0.75rem;
     white-space: normal;
   }
 
@@ -1543,8 +1542,8 @@ a.contact-chip:hover {
 
 @media (max-width: 480px) {
   .report-actions .button {
-    width: 40px;
-    min-height: 40px;
+    width: 44px;
+    min-height: 44px;
     padding: 0;
   }
 
@@ -1565,11 +1564,7 @@ a.contact-chip:hover {
   }
 
   .cover-headline {
-    font-size: 13px;
-  }
-
-  .cover-contact .contact-chip:nth-child(n + 5) {
-    display: none;
+    font-size: 0.9375rem;
   }
 
   .stat {
@@ -1601,6 +1596,52 @@ a.contact-chip:hover {
 
   .ring-center strong {
     font-size: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .report-cover {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .cover-identity h1 {
+    font-size: 2.2rem;
+  }
+
+  .cover-avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
+  }
+
+  .cover-headline {
+    font-size: 0.875rem;
+  }
+
+  .cover-summary {
+    font-size: 0.9375rem;
+  }
+
+  .paper-card {
+    padding: 20px 16px;
+  }
+
+  .card-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .timeline-item {
+    gap: 12px;
+  }
+
+  .source-details summary {
+    padding: 16px;
+  }
+
+  .source-text {
+    padding: 16px;
+    font-size: 0.8125rem;
   }
 }
 
@@ -1649,9 +1690,17 @@ a.contact-chip:hover {
     margin-top: 22px;
   }
 
+  .score-panel {
+    display: inline-flex;
+  }
+
+  .profile-panel {
+    display: inline-block;
+    vertical-align: top;
+  }
+
   .score-panel,
   .profile-panel {
-    display: inline-flex;
     width: 300px;
     padding: 14px;
     -webkit-print-color-adjust: exact;
@@ -1671,7 +1720,7 @@ a.contact-chip:hover {
   }
 
   .cover-summary {
-    font-size: 11.5px;
+    font-size: 12.5px;
     color: #e9e4d7 !important;
   }
 
@@ -1738,7 +1787,7 @@ a.contact-chip:hover {
 
   .report-footnote {
     break-inside: avoid;
-    font-size: 9px;
+    font-size: 10.5px;
   }
 
   .probe-item,

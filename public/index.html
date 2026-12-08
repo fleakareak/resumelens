@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e7">
+  <meta name="color-scheme" content="light">
   <title>ResumeLens — Turn any resume into a shareable candidate brief</title>
   <meta name="description" content="Upload a resume or CV and get a clear, structured candidate brief with key skills, experience, achievements and job fit — ready to share with employers.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -149,6 +151,7 @@
                 </div>
 
                 <div class="tab-panel" id="panel-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
+                  <label class="sr-only" for="resumeText">Resume text</label>
                   <textarea id="resumeText" class="resume-textarea" rows="9" placeholder="Paste the full resume text here…" spellcheck="false"></textarea>
                   <p class="field-hint">Keep section headings such as Experience, Skills, and Education for the best extraction.</p>
                 </div>

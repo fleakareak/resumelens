@@ -59,19 +59,30 @@
       const active = tab.dataset.tab === next;
       tab.classList.toggle('is-active', active);
       tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
     }
     for (const [key, panel] of Object.entries(panels)) {
       panel.hidden = key !== next;
     }
     setStatus('');
-    if (next === 'paste') {
-      resumeText.focus({ preventScroll: true });
-    }
   }
 
-  tabs.forEach((tab) => {
+  tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex = null;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = tabs.length - 1;
+      if (nextIndex === null) return;
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      switchTab(tabs[nextIndex].dataset.tab);
+    });
   });
+
+  switchTab(mode);
 
   function validateFile(file) {
     if (!file) return 'No file selected.';
@@ -166,7 +177,10 @@
       resumeText.value = sample.resume;
       jobDescription.value = sample.jobDescription || '';
       toast('Sample resume loaded. Build the brief to see it analyzed.');
-      document.getElementById('analyzer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document
+        .getElementById('analyzer')
+        .scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     } catch (error) {
       setStatus(error.message || 'Could not load the sample resume.');
     } finally {

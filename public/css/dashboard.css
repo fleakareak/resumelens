@@ -30,10 +30,11 @@
 }
 
 .dashboard-lede {
-  max-width: 590px;
+  max-width: 610px;
   margin-top: 16px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 1.03125rem;
+  line-height: 1.65;
 }
 
 .dashboard-cta {
@@ -99,21 +100,21 @@
 .summary-stat span {
   display: block;
   margin-top: 3px;
-  color: rgba(247, 242, 230, 0.48);
-  font-size: 8.5px;
+  color: rgba(247, 242, 230, 0.74);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .summary-note {
-  max-width: 300px;
+  max-width: 320px;
   margin-left: auto;
   padding-left: 24px;
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(247, 242, 230, 0.42);
-  font-size: 10px;
-  line-height: 1.55;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(247, 242, 230, 0.76);
+  font-size: 0.78125rem;
+  line-height: 1.6;
 }
 
 /* Toolbar ------------------------------------------------------------ */
@@ -130,9 +131,9 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  flex: 0 1 300px;
-  height: 42px;
-  padding: 0 13px;
+  flex: 0 1 320px;
+  height: 46px;
+  padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -156,11 +157,12 @@
 
 .search-box input {
   width: 100%;
+  height: 100%;
   border: 0;
   outline: none;
   background: transparent;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 1rem;
 }
 
 .search-box input::placeholder {
@@ -179,13 +181,13 @@
 }
 
 .filter-chip {
-  min-height: 32px;
-  padding: 0 11px;
+  min-height: 40px;
+  padding: 0 14px;
   border: 1px solid transparent;
   border-radius: 99px;
   background: transparent;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.8125rem;
   font-weight: 600;
   white-space: nowrap;
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
@@ -205,7 +207,7 @@
 .result-count {
   margin-left: auto;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.8125rem;
   white-space: nowrap;
 }
 
@@ -241,10 +243,10 @@
 
 .brief-row {
   display: grid;
-  grid-template-columns: minmax(230px, 1.8fr) minmax(125px, 0.7fr) 84px 146px auto;
+  grid-template-columns: minmax(230px, 1.8fr) minmax(135px, 0.7fr) 88px 150px auto;
   align-items: center;
   gap: 18px;
-  padding: 15px 18px;
+  padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: 15px;
   background: var(--surface);
@@ -269,14 +271,16 @@
 }
 
 .brief-name {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   overflow: hidden;
   max-width: 100%;
+  min-height: 40px;
   color: var(--ink);
-  font-size: 14.5px;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  line-height: 1.35;
+  line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -287,9 +291,9 @@
 
 .brief-headline {
   overflow: hidden;
-  margin-top: 1px;
+  margin-top: 2px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 0.84375rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -300,15 +304,15 @@
   gap: 4px;
   overflow: hidden;
   margin-top: 4px;
-  color: var(--muted-light);
-  font-size: 9.5px;
+  color: var(--muted);
+  font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .brief-file .icon {
   flex: none;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .brief-meta {
@@ -319,9 +323,9 @@
 .brief-meta span {
   display: block;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -329,7 +333,7 @@
   display: block;
   margin-top: 2px;
   color: var(--ink-soft);
-  font-size: 11.5px;
+  font-size: 0.84375rem;
   font-weight: 600;
 }
 
@@ -354,10 +358,10 @@
 }
 
 .score-label {
-  color: var(--muted-light);
-  font-size: 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -369,8 +373,8 @@
 }
 
 .brief-date {
-  color: var(--muted-light);
-  font-size: 9px;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .brief-actions {
@@ -381,10 +385,10 @@
 }
 
 .brief-actions .button {
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 40px;
+  padding: 0 13px;
   border-radius: 8px;
-  font-size: 11px;
+  font-size: 0.8125rem;
 }
 
 .delete-button {
@@ -475,10 +479,11 @@
 }
 
 .empty-state > p {
-  max-width: 410px;
+  max-width: 440px;
   margin-top: 9px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
 }
 
 .empty-actions {
@@ -491,7 +496,7 @@
 
 @media (max-width: 1120px) {
   .brief-row {
-    grid-template-columns: minmax(220px, 1.8fr) 90px 140px auto;
+    grid-template-columns: minmax(220px, 1.8fr) 100px 150px auto;
   }
 
   .brief-meta {
@@ -522,7 +527,7 @@
   }
 
   .brief-row {
-    grid-template-columns: minmax(190px, 1.6fr) 84px 140px auto;
+    grid-template-columns: minmax(190px, 1.6fr) 92px 150px auto;
     gap: 12px;
   }
 
@@ -565,16 +570,12 @@
   }
 
   .filter-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    width: calc(100% + 32px);
-    margin: 0 -16px;
-    padding: 2px 16px 4px;
-    scrollbar-width: none;
-  }
-
-  .filter-chips::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    gap: 4px;
+    overflow: visible;
+    width: 100%;
+    margin: 0;
+    padding: 0;
   }
 
   .brief-row {
@@ -635,8 +636,8 @@
   }
 
   .brief-candidate .avatar {
-    width: 38px;
-    height: 38px;
-    font-size: 12px;
+    width: 40px;
+    height: 40px;
+    font-size: 0.8125rem;
   }
 }
